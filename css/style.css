@@ -1,0 +1,196 @@
+/* style.css - Expense Budget Visualizer styles */
+
+/* ── Reset / Base ────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, sans-serif;
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* ── Background ──────────────────────────────────────────────── */
+.app-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6b21a8 0%, #1d4ed8 55%, #0d9488 100%);
+  padding: 1.5rem 1rem 2rem;
+  /* Prevent any child from causing horizontal scroll at any viewport width */
+  overflow-x: hidden;
+}
+
+/* ── Header / Total Balance display ─────────────────────────── */
+/* Satisfies Requirement 6.4 (readable typography, sufficient contrast) and
+   Requirement 3.1 (Total Balance displayed prominently at the top)       */
+header {
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  color: #fff;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.5rem;
+}
+
+/* The span that renderBalance() writes into */
+#total-balance {
+  display: block;
+  font-size: 2.75rem;         /* prominent — exceeds the 2.5 rem target        */
+  font-weight: 700;
+  color: #ffd700;             /* gold: high contrast against the gradient/glass */
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.45),    /* lift against light glass panels  */
+    0 0 24px rgba(255, 215, 0, 0.3);  /* soft glow that reinforces the gold */
+}
+
+/* ── Glass utility (Requirement 6.1) ────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Layout (Requirement 6.3 — responsive 320 px – 1920 px) ─── */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chart-card {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Form cards (Requirement 6.3 — inputs must not overflow at 320 px) ── */
+.form-card,
+.list-card,
+.chart-card {
+  padding: 1.25rem;
+  min-width: 0; /* prevent grid blowout */
+}
+
+.form-card h2 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* All interactive form controls fill their container and cannot overflow.
+   box-sizing: border-box is already set globally, but width: 100% ensures
+   they never exceed the card width even at 320 px viewport.               */
+input,
+select,
+button[type="submit"] {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1rem;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+select option {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+button[type="submit"] {
+  margin-top: 0.5rem;
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.error {
+  color: #fca5a5;
+  font-size: 0.875rem;
+  min-height: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Transaction list ────────────────────────────────────────── */
+#transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  /* Prevent long names from blowing out the card at 320 px */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  gap: 0.5rem;
+}
+
+#transaction-list li span {
+  flex-shrink: 0;
+}
+
+#empty-msg {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ── Chart card ──────────────────────────────────────────────── */
+/* max-width: 100% ensures the canvas never stretches past its container */
+#spending-chart {
+  max-width: 100%;
+  height: auto;
+}
